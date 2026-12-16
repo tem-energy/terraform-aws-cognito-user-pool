@@ -138,6 +138,10 @@ for details and use-cases.
 
   Threat protection enforcement mode for custom authentication (e.g. magic-link/passwordless) sign-ins, must be one of `AUDIT` or `ENFORCED`. Leave as `null` to omit the block and use Cognito's default (no enforcement). Requires AWS provider >= 5.98.0.
 
+- [**`user_pool_tier`**](#var-user_pool_tier): *(Optional `string`)*<a name="var-user_pool_tier"></a>
+
+  The pool's feature plan, one of `LITE`, `ESSENTIALS` or `PLUS`. Leave as `null` to keep the plan the pool has. Threat protection in `AUDIT` or `ENFORCED` needs `PLUS`, except on a `LITE` pool that already had advanced security. For pricing see https://aws.amazon.com/cognito/pricing/.
+
 - [**`alias_attributes`**](#var-alias_attributes): *(Optional `set(string)`)*<a name="var-alias_attributes"></a>
 
   Attributes supported as an alias for this user pool. Possible values: `phone_number`, `email`, or `preferred_username`. Conflicts with `username_attributes`. Default applies if `username_attributes` is not set.

@@ -33,6 +33,17 @@ variable "custom_auth_enforcement_mode" {
   default     = null
 }
 
+variable "user_pool_tier" {
+  type        = string
+  description = "(Optional) The pool's feature plan, one of `LITE`, `ESSENTIALS` or `PLUS`. Leave as `null` to keep the plan the pool has. Threat protection in `AUDIT` or `ENFORCED` needs `PLUS`, except on a `LITE` pool that already had advanced security. For pricing see https://aws.amazon.com/cognito/pricing/."
+  default     = null
+
+  validation {
+    condition     = var.user_pool_tier == null || contains(["LITE", "ESSENTIALS", "PLUS"], var.user_pool_tier)
+    error_message = "Allowed values: `LITE`, `ESSENTIALS`, `PLUS`, or null."
+  }
+}
+
 variable "alias_attributes" {
   type        = set(string)
   description = "(Optional) Attributes supported as an alias for this user pool. Possible values: 'phone_number', 'email', or 'preferred_username'. Conflicts with username_attributes."

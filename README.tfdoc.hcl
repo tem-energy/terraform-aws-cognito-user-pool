@@ -167,6 +167,13 @@ section {
           END
         }
 
+        variable "user_pool_tier" {
+          type        = string
+          description = <<-END
+            The pool's feature plan, one of `LITE`, `ESSENTIALS` or `PLUS`. Leave as `null` to keep the plan the pool has. Threat protection in `AUDIT` or `ENFORCED` needs `PLUS`, except on a `LITE` pool that already had advanced security. For pricing see https://aws.amazon.com/cognito/pricing/.
+          END
+        }
+
         variable "alias_attributes" {
           type        = set(string)
           description = <<-END
